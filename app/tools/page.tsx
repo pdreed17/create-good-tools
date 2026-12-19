@@ -87,6 +87,31 @@ export default function ToolsHub() {
           </section>
         )}
 
+        {/* Ordre */}
+        <section aria-label="Ordre" className="mb-12">
+          <h2 className="text-xs font-semibold tracking-widest uppercase text-stone-400 mb-4">
+            Also from Create Good
+          </h2>
+          <Link
+            href="/ordre"
+            className="group block bg-white rounded-2xl border border-stone-200 p-6 hover:border-[#0D6E6E] hover:shadow-md transition-all duration-200"
+          >
+            <span className="text-xs font-medium text-[#D97706] tracking-wide uppercase mb-1 block">
+              Daily planner
+            </span>
+            <h3 className="font-semibold text-stone-900 mb-2 group-hover:text-[#0D6E6E] transition-colors leading-snug">
+              Ordre
+            </h3>
+            <p className="text-sm text-stone-500 leading-relaxed">
+              A calm planner for the roles you live: the one next thing, the rhythms that keep you, and your goals a step at a time.
+            </p>
+            <div className="mt-4 text-sm font-medium text-[#0D6E6E] flex items-center gap-1">
+              See Ordre
+              <span className="group-hover:translate-x-0.5 transition-transform inline-block">→</span>
+            </div>
+          </Link>
+        </section>
+
         {/* Tool suggestion */}
         <ToolSuggestion />
 
