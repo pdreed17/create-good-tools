@@ -28,11 +28,38 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: ["/ordre/ordre-share.png"] },
 };
 
-const features = [
+const views = [
   {
-    title: "One next thing",
+    src: "/ordre/ordre-days.webp",
+    alt: "Ordre's Days tab showing the current task with a focus timer, the next rhythm, and what comes after",
+    label: "Days",
+    title: "One next thing.",
     body: "Your day opens on what is now and what is next, not a wall of to-dos. Start a focus timer on it with one tap.",
   },
+  {
+    src: "/ordre/ordre-timeline.webp",
+    alt: "Ordre's day timeline: the hours of the day down the left side with timed tasks marked on it, and untimed tasks in a list beside it",
+    label: "Days, as a timeline",
+    title: "The whole day, hour by hour.",
+    body: "Prefer to see time? Switch Days to a timeline. Drag anything onto the hours and it holds its place; whatever has no time waits beside it.",
+  },
+  {
+    src: "/ordre/ordre-life.webp",
+    alt: "Ordre's Life tab showing life roles such as Disciple, Healthy, Entrepreneur and Family",
+    label: "Life",
+    title: "Every role in view.",
+    body: "Disciple, spouse, parent, maker, friend. See which parts of your life moved this week and which could use a moment.",
+  },
+  {
+    src: "/ordre/ordre-week.webp",
+    alt: "Ordre's Week tab showing what was finished on each day of the week",
+    label: "Week",
+    title: "A week you can read.",
+    body: "A quiet review of what you finished each day, so you can see the climb over time.",
+  },
+];
+
+const notes = [
   {
     title: "Rhythms, not streaks",
     body: "Daily and weekly rhythms like Scripture, prayer, training and rest sit beside your tasks. Miss one and nothing breaks; there is no scoreboard and no guilt.",
@@ -42,23 +69,9 @@ const features = [
     body: "Break a goal into steps and Ordre brings the next step into your day, so long work keeps moving.",
   },
   {
-    title: "Every role in view",
-    body: "Disciple, spouse, parent, maker, friend. See which parts of your life moved this week and which could use a moment.",
-  },
-  {
-    title: "A week you can read",
-    body: "A quiet review of what you finished each day, so you can see the climb over time.",
-  },
-  {
     title: "Yours, and private",
     body: "No ads. Your days are never sold or used for advertising.",
   },
-];
-
-const shots = [
-  { src: "/ordre/ordre-days.webp", alt: "Ordre's Days tab showing the current task, the next rhythm and what comes after", caption: "Days: now, next, then" },
-  { src: "/ordre/ordre-life.webp", alt: "Ordre's Life tab showing life roles such as Disciple, Healthy, Entrepreneur and Family", caption: "Life: every role you carry" },
-  { src: "/ordre/ordre-week.webp", alt: "Ordre's Week tab showing what was finished on each day of the week", caption: "Week: what you finished" },
 ];
 
 const faqs = [
@@ -103,136 +116,139 @@ const jsonLd = {
 
 export default function OrdrePage() {
   const serif = newsreader.className;
-  const label = "text-[13px] font-semibold tracking-[.08em] uppercase text-[#6E6880] mb-3 px-1";
+  const eyebrow = "text-[12px] font-semibold tracking-[.14em] uppercase text-[#6E6880]";
+  const button =
+    "block w-full max-w-[300px] mx-auto rounded-[14px] bg-white py-[14px] text-[17px] font-semibold text-[#1B2A4E] hover:bg-white/90 transition-colors";
   return (
     <div className="min-h-screen flex flex-col text-[#2B2A52]" style={{ background: "#F3E6E4", fontFamily: SYS }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* The front door: Dusk, like the icon and the sign-in screen */}
       <header className="text-white" style={{ background: DUSK }}>
-        <div className="max-w-5xl mx-auto px-5 sm:px-6 py-4 flex items-center justify-between text-sm">
+        <div className="max-w-5xl mx-auto px-6 py-5 flex items-center justify-between text-[14px]">
           <Link href="/tools" className="font-semibold text-white/90 hover:text-white transition-colors">
             Create Good
           </Link>
-          <Link href="/tools" className="text-white/80 hover:text-white transition-colors">
-            All Tools →
-          </Link>
+          <a href={APP_URL} className="text-white/85 hover:text-white transition-colors">
+            Open Ordre
+          </a>
         </div>
-        <div className="max-w-md mx-auto px-6 pt-14 pb-24 sm:pt-20 sm:pb-28 text-center">
+        <div className="max-w-xl mx-auto px-6 pt-16 pb-24 sm:pt-24 sm:pb-32 text-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/ordre/ordre-wordmark.svg"
             alt="Ordre"
-            width={220}
-            height={63}
-            className="mx-auto mb-2.5 w-[220px] h-auto"
+            width={240}
+            height={68}
+            className="mx-auto mb-3 w-[200px] sm:w-[240px] h-auto"
             style={{ filter: "drop-shadow(0 2px 4px rgba(6,11,24,.45))" }}
           />
-          <p className="text-[17px] text-white/90 mb-8">Your days, in order.</p>
-          <h1 className={`${serif} text-[26px] sm:text-[30px] leading-[1.2] mb-8`}>
+          <p className="text-[17px] text-white/90">Your days, in order.</p>
+          <h1 className={`${serif} text-[30px] sm:text-[40px] leading-[1.15] mt-12 mb-10 text-balance`}>
             A calm daily planner for your roles, rhythms and goals
           </h1>
-          <a
-            href={APP_URL}
-            className="block w-full max-w-[320px] mx-auto rounded-[14px] bg-white py-[14px] text-[17px] font-semibold text-[#1B2A4E] hover:bg-white/90 transition-colors"
-            style={{ boxShadow: "0 6px 18px rgba(27,42,78,.25)" }}
-          >
+          <a href={APP_URL} className={button} style={{ boxShadow: "0 6px 18px rgba(27,42,78,.25)" }}>
             Open Ordre
           </a>
-          <p className="mt-6 text-[13px] text-white/75">Works on iPhone and Android. No app store.</p>
+          <p className="mt-5 text-[13px] text-white/75">Works on iPhone and Android. No app store.</p>
         </div>
       </header>
 
       <main className="flex-1 w-full" style={{ background: SKY }}>
-        <div className="max-w-5xl mx-auto px-5 sm:px-6 pt-14 pb-16">
-          <p className={`${serif} text-[24px] sm:text-[28px] leading-[1.3] max-w-2xl mb-14`}>
+        <div className="max-w-5xl mx-auto px-6">
+          <p className={`${serif} text-[24px] sm:text-[32px] leading-[1.3] text-center max-w-2xl mx-auto py-20 sm:py-28 text-balance`}>
             Ordre puts your day in order: the one next thing, the rhythms that keep you, and your goals a step at a
             time, across every role you carry.
           </p>
 
-          {/* Screenshots */}
-          <section className="mb-14" aria-label="A look inside Ordre">
-            <h2 className={label}>A look inside</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-              {shots.map((s) => (
-                <figure key={s.src} className="text-center">
+          {/* The views, one at a time */}
+          {views.map((v, i) => (
+            <div key={v.src}>
+              {i === 1 && (
+                <div className="flex items-center gap-5 max-w-md mx-auto my-14 sm:my-20" role="separator" aria-label="or">
+                  <span className="h-px flex-1 bg-[#2B2A52]/15" />
+                  <span className={`${serif} italic text-[22px] text-[#504C96]`}>or</span>
+                  <span className="h-px flex-1 bg-[#2B2A52]/15" />
+                </div>
+              )}
+              <section
+                aria-label={v.label}
+                className={`grid md:grid-cols-2 items-center gap-10 md:gap-16 ${i > 1 ? "mt-24 sm:mt-36" : ""}`}
+              >
+                <div className={`text-center md:text-left max-w-md mx-auto md:mx-0 ${i % 2 ? "md:order-2 md:justify-self-start" : "md:justify-self-end"}`}>
+                  <p className={eyebrow}>{v.label}</p>
+                  <h2 className={`${serif} text-[32px] sm:text-[40px] leading-[1.12] mt-3 mb-4 text-balance`}>{v.title}</h2>
+                  <p className="text-[17px] leading-[1.6] text-[#2B2A52]/75">{v.body}</p>
+                </div>
+                <div className={i % 2 ? "md:order-1 md:justify-self-end" : "md:justify-self-start"}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={s.src}
-                    alt={s.alt}
-                    width={585}
-                    height={930}
+                    src={v.src}
+                    alt={v.alt}
+                    width={624}
+                    height={1152}
                     loading="lazy"
-                    className="w-full max-w-[250px] mx-auto h-auto rounded-[30px] border-[6px] border-[#14172B]"
-                    style={{ boxShadow: "0 18px 40px rgba(43,42,82,.22)" }}
+                    className="block w-[260px] sm:w-[290px] mx-auto h-auto rounded-[34px] ring-1 ring-white/70"
+                    style={{ boxShadow: "0 30px 60px -20px rgba(43,42,82,.35), 0 10px 24px rgba(43,42,82,.12)" }}
                   />
-                  <figcaption className="mt-4 text-[15px] font-semibold">{s.caption}</figcaption>
-                </figure>
-              ))}
-            </div>
-          </section>
-
-          {/* What it does */}
-          <section className="mb-14" aria-label="What Ordre does">
-            <h2 className={label}>What it does</h2>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-              {features.map((f) => (
-                <div key={f.title} className="rounded-2xl bg-white/65 p-5">
-                  <h3 className={`${serif} text-[21px] leading-[1.2] mb-1.5`}>{f.title}</h3>
-                  <p className="text-[15px] leading-relaxed text-[#2B2A52]/75">{f.body}</p>
                 </div>
-              ))}
+              </section>
             </div>
+          ))}
+
+          {/* Quiet notes */}
+          <section aria-label="More about Ordre" className="grid md:grid-cols-3 gap-x-10 gap-y-10 mt-28 sm:mt-40">
+            {notes.map((n) => (
+              <div key={n.title} className="border-t border-[#2B2A52]/15 pt-5">
+                <h3 className={`${serif} text-[22px] leading-[1.2] mb-2`}>{n.title}</h3>
+                <p className="text-[15px] leading-[1.6] text-[#2B2A52]/75">{n.body}</p>
+              </div>
+            ))}
           </section>
 
           {/* Questions */}
-          <section className="mb-14 max-w-2xl" aria-label="Frequently asked questions">
-            <h2 className={label}>Questions</h2>
+          <section className="max-w-2xl mx-auto mt-28 sm:mt-40" aria-label="Frequently asked questions">
+            <h2 className={`${serif} text-[32px] sm:text-[36px] leading-[1.15] text-center mb-8`}>Questions</h2>
             <OrdreFaq items={faqs} />
           </section>
 
-          {/* Start */}
-          <section className="rounded-3xl px-6 py-12 text-center text-white mb-6" style={{ background: DUSK }} aria-label="Open Ordre">
-            <h2 className={`${serif} text-[28px] leading-[1.2] mb-6`}>Your days, in order.</h2>
-            <a
-              href={APP_URL}
-              className="block w-full max-w-[320px] mx-auto rounded-[14px] bg-white py-[14px] text-[17px] font-semibold text-[#1B2A4E] hover:bg-white/90 transition-colors"
-              style={{ boxShadow: "0 6px 18px rgba(27,42,78,.25)" }}
-            >
-              Open Ordre
-            </a>
-          </section>
-
           {/* Stay Connected (Tally embed) */}
-          <section className="rounded-3xl p-8 text-center bg-white/65" aria-label="Stay connected">
-            <p className="text-[13px] font-semibold tracking-[.08em] uppercase text-[#6E6880] mb-3">Stay connected</p>
-            <h2 className={`${serif} text-[26px] leading-[1.2] mb-2`}>Get updates from Create Good</h2>
-            <p className="text-[15px] text-[#2B2A52]/75 mb-6 max-w-md mx-auto">
-              New tools, resources, and opportunities, straight to your inbox.
-            </p>
-            <iframe
-              src="https://tally.so/embed/EkJerB?alignLeft=0&hideTitle=1&transparentBackground=1&dynamicHeight=1"
-              width="100%"
-              height="320"
-              frameBorder={0}
-              title="Stay Connected"
-              className="mx-auto max-w-md"
-            />
-            <p className="text-[13px] text-[#6E6880] mt-2">No spam. Unsubscribe any time.</p>
+          <section className="max-w-2xl mx-auto mt-28 sm:mt-40 mb-24 sm:mb-32 text-center" aria-label="Stay connected">
+            <p className={eyebrow}>Stay connected</p>
+            <h2 className={`${serif} text-[28px] sm:text-[32px] leading-[1.2] mt-3 mb-2`}>Get updates from Create Good</h2>
+            <p className="text-[15px] text-[#2B2A52]/75 mb-6">New tools, resources, and opportunities, straight to your inbox.</p>
+            <div className="rounded-3xl bg-white/65 px-6 pt-8 pb-5">
+              <iframe
+                src="https://tally.so/embed/EkJerB?alignLeft=0&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+                width="100%"
+                height="300"
+                frameBorder={0}
+                title="Stay Connected"
+                className="mx-auto max-w-md"
+              />
+              <p className="text-[13px] text-[#6E6880]">No spam. Unsubscribe any time.</p>
+            </div>
           </section>
         </div>
       </main>
 
-      <footer className="border-t border-[#2B2A52]/10">
-        <div className="max-w-5xl mx-auto px-5 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-[#6E6880]">
+      {/* The way out is the way in: Dusk again */}
+      <footer className="text-white" style={{ background: DUSK }}>
+        <div className="max-w-xl mx-auto px-6 pt-20 pb-16 sm:pt-28 sm:pb-20 text-center">
+          <h2 className={`${serif} text-[32px] sm:text-[40px] leading-[1.15] mb-9`}>Your days, in order.</h2>
+          <a href={APP_URL} className={button} style={{ boxShadow: "0 6px 18px rgba(27,42,78,.25)" }}>
+            Open Ordre
+          </a>
+        </div>
+        <div className="max-w-5xl mx-auto px-6 pb-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-[14px] text-white/75">
           <p>
             Made with care by{" "}
-            <Link href="/tools" className="text-[#504C96] hover:underline font-medium">
+            <Link href="/tools" className="text-white hover:underline font-medium">
               Create Good
             </Link>
           </p>
-          <Link href="/tools" className="hover:text-[#504C96] transition-colors">
-            ← Browse all tools
+          <Link href="/tools" className="hover:text-white transition-colors">
+            Browse all tools →
           </Link>
         </div>
       </footer>
