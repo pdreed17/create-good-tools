@@ -53,7 +53,7 @@ export default function ToolLayout({ toolSlug, children }: ToolLayoutProps) {
       <footer className="border-t border-stone-200 bg-white/60 mt-8">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-sm text-stone-500">
-            Free tools from{" "}
+            Tools from{" "}
             <Link
               href="https://creategood.com"
               className="text-[#0D6E6E] hover:underline font-medium"

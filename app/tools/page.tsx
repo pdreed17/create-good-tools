@@ -4,16 +4,16 @@ import { tools } from "@/lib/toolsConfig";
 import ToolSuggestion from "./ToolSuggestion";
 
 export const metadata: Metadata = {
-  title: "Free Tools for Creatives | Create Good",
+  title: "Tools for Creatives | Create Good",
   description:
-    "Free interactive tools to help you grow in faith, stewardship, and creativity. Bible reading calculators, scripture memory trackers, and more — from Create Good.",
+    "Interactive tools to help you grow in faith, stewardship, and creativity. Bible reading calculators, scripture memory trackers, and more — from Create Good.",
   alternates: {
     canonical: "https://creategoodnow.com/tools",
   },
   openGraph: {
-    title: "Free Tools for Creatives | Create Good",
+    title: "Tools for Creatives | Create Good",
     description:
-      "Free interactive tools to help you grow in faith, stewardship, and creativity.",
+      "Interactive tools to help you grow in faith, stewardship, and creativity.",
     url: "https://creategoodnow.com/tools",
   },
 };
@@ -43,14 +43,14 @@ export default function ToolsHub() {
             Create Good Tools
           </p>
           <h1 className="text-4xl sm:text-5xl font-bold text-stone-900 mb-5 leading-tight">
-            Free tools for{" "}
+            Tools for{" "}
             <span style={{ color: "#0D6E6E" }}>Christ-centered</span> creatives
           </h1>
           <p
             className="text-lg text-stone-600 leading-relaxed"
             style={{ fontFamily: "Georgia, serif" }}
           >
-            Simple, free calculators and planners to help you go deeper in Scripture,
+            Simple calculators and planners to help you go deeper in Scripture,
             stewardship, and your creative calling. No sign-up required.
           </p>
         </div>
